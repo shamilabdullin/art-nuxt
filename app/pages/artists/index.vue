@@ -1,6 +1,6 @@
 <script setup lang="ts">
-  const route = useRoute()
-  const page = computed(() => Number(route.query.page) || 1)
+  const page = usePageQuery()
+
   const { data } = await useFetch('/api/artists', { query: { page, limit: 24 } })
 </script>
 
