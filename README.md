@@ -67,6 +67,13 @@ yarn dev
 bun run dev
 ```
 
+### Когда каталог музея недоступен
+
+Если Cloudflare требует проверку для серверного запроса к Art Institute of Chicago, главная и
+страницы авторов используют сохранённые данные 12 работ из [art-v2.0](https://art-v20.vercel.app/).
+Данные лежат в `server/data/featured-collection.json`. Изображения в этом случае обслуживает
+действующий IIIF-прокси art-v2.0. Для записей вне подборки нужен доступ к API музея.
+
 ## Production
 
 Build the application for production:

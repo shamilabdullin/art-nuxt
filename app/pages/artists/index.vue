@@ -1,12 +1,17 @@
 <script setup lang="ts">
   const page = usePageQuery()
 
-  const { data } = await useFetch('/api/artists', { query: { page, limit: 24 } })
+  const { data, error } = await useFetch('/api/artists', { query: { page, limit: 24 } })
 </script>
 
 <template>
   <div class="wrapper">
     <h1 class="title">Авторы</h1>
+
+    <p v-if="error" class="status" role="status">Не удалось загрузить список авторов.</p>
+    <p v-else-if="data?.isFallback" class="status" role="status">
+      Каталог музея временно недоступен. Показаны авторы из сохранённой подборки.
+    </p>
 
     <div v-if="data" class="grid">
       <ArtistListItem v-for="artist in data.artists" :key="artist.id" :artist="artist" />
@@ -44,5 +49,11 @@
     @include desktop {
       grid-template-columns: repeat(3, 1fr);
     }
+  }
+
+  .status {
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
   }
 </style>

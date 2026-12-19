@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  const { data } = await useFetch('/api/artworks', { query: { limit: 12 } })
+  const { data, error } = await useFetch('/api/artworks', { query: { limit: 12 } })
 </script>
 
 <template>
@@ -12,7 +12,13 @@
         <NuxtLink to="/paintings" class="sectionLink">Смотреть все</NuxtLink>
       </div>
 
-      <PaintingGallery v-if="data" :artworks="data.artworks" />
+      <p v-if="error" class="galleryStatus" role="status">Не удалось загрузить картины.</p>
+      <template v-else-if="data">
+        <p v-if="data.isFallback" class="galleryStatus" role="status">
+          Каталог музея временно недоступен. Показана сохранённая подборка.
+        </p>
+        <PaintingGallery :artworks="data.artworks" />
+      </template>
     </section>
   </div>
 </template>
@@ -40,6 +46,12 @@
     &:hover {
       color: var(--color-accent-hover);
     }
+  }
+
+  .galleryStatus {
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
   }
 
   .wrapper {

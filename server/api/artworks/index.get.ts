@@ -1,5 +1,7 @@
 // GET /api/artworks?limit=12&page=1 — список картин (BFF над artic.edu: браузер туда не пускают).
 
+import featuredCollection from '~~/server/data/featured-collection.json'
+
 export default defineEventHandler(async (event) => {
   const query = getQuery(event)
   const limit = parsePositiveInt('limit', query.limit, 12, 100)
@@ -33,8 +35,30 @@ export default defineEventHandler(async (event) => {
       artworks: response.data,
       page: response.pagination.current_page,
       totalPages: Math.min(response.pagination.total_pages, Math.floor(AIC_MAX_RESULTS / limit)),
+      isFallback: false,
     }
-  } catch {
+  } catch (error) {
+    if (getAicChallengeResponse(error)) {
+      const artworks = artistId
+        ? featuredCollection.artworks.filter((artwork) => artwork.artist_id === artistId)
+        : featuredCollection.artworks
+      const offset = (page - 1) * limit
+
+      if (offset < artworks.length) {
+        return {
+          artworks: artworks.slice(offset, offset + limit).map((artwork) => ({
+            id: artwork.id,
+            title: artwork.title,
+            image_id: artwork.image_id,
+            artist_title: artwork.artist_title,
+            date_display: artwork.date_display,
+          })),
+          page,
+          totalPages: Math.ceil(artworks.length / limit),
+          isFallback: true,
+        }
+      }
+    }
     throw createError({ status: 502, statusText: 'Art Institute API error' })
   }
 })
