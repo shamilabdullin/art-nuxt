@@ -12,6 +12,16 @@
     })
   }
 
+  const artworkTitle = computed(() => artwork.value?.title)
+  const artistDisplay = computed(() => artwork.value?.artist_display)
+
+  useSeoMeta({
+    title: artworkTitle,
+    description: artistDisplay,
+    ogTitle: artworkTitle,
+    ogDescription: artistDisplay,
+  })
+
   const imageUrl = computed(() => {
     if (artwork.value) return getArtworkImageUrl(artwork.value.image_id, 'full')
     return null

@@ -6,6 +6,8 @@ export default defineNuxtConfig({
   css: ['~/assets/styles/globals.scss'],
   routeRules: {
     '/about': { prerender: true },
+    '/': { isr: 3600 },
+    '/paintings/**': { isr: 3600 },
   },
   vite: {
     css: {
