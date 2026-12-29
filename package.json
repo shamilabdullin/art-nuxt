@@ -3,7 +3,10 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "prebuild": "node scripts/sync-catalog.mjs --if-needed",
     "build": "nuxt build",
+    "catalog:sync": "node scripts/sync-catalog.mjs",
+    "predev": "node scripts/sync-catalog.mjs --if-needed",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -21,6 +24,7 @@
     "@nuxt/eslint": "^1.17.0",
     "eslint": "^10.13.0",
     "eslint-config-prettier": "^10.1.8",
+    "hyparquet": "^1.35.3",
     "prettier": "^3.9.10",
     "sass": "^1.105.2"
   }

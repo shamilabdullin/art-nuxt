@@ -26,7 +26,7 @@
 </script>
 
 <template>
-  <div class="wrapper">
+  <div class="profile">
     <div class="header">
       <h1 class="name">
         {{ artist?.title }}
@@ -37,15 +37,28 @@
 
     <p v-if="artworksError" class="galleryStatus" role="status">Не удалось загрузить картины.</p>
     <template v-else-if="artworksData">
-      <p v-if="artworksData.isFallback" class="galleryStatus" role="status">
-        Каталог музея временно недоступен. Показана сохранённая подборка.
-      </p>
-
-      <UiEmptyState
-        v-if="artworksData.artworks.length === 0"
-        title="У этого автора пока нет картин в коллекции"
-        description="Попробуйте посмотреть другого автора или вернуться к списку всех картин."
+      <UiCatalogSource
+        v-if="artworksData.isFallback"
+        class="galleryStatus"
+        :snapshot-date="artworksData.snapshotDate"
       />
+
+      <template v-if="artworksData.artworks.length === 0">
+        <UiEmptyState
+          v-if="artworksData.totalPages > 0"
+          title="Такой страницы нет"
+          description="Работы автора доступны на предыдущих страницах."
+        />
+        <UiEmptyState
+          v-else
+          title="Нет доступных работ для показа"
+          description="Галерея показывает только работы в общественном достоянии с изображениями."
+        />
+        <NuxtLink v-if="artworksData.totalPages > 0" :to="route.path" class="backLink">
+          На первую страницу работ
+        </NuxtLink>
+        <NuxtLink v-else to="/artists" class="backLink">К списку авторов</NuxtLink>
+      </template>
 
       <template v-else>
         <PaintingGallery :artworks="artworksData.artworks" />
@@ -57,8 +70,17 @@
 </template>
 
 <style lang="scss" scoped>
-  .wrapper {
+  .profile {
     padding-block: 32px 64px;
+  }
+
+  .backLink {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    color: var(--color-accent);
+
+    @include focus-ring;
   }
 
   .header {

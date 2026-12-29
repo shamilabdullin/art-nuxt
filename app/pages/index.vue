@@ -14,9 +14,11 @@
 
       <p v-if="error" class="galleryStatus" role="status">Не удалось загрузить картины.</p>
       <template v-else-if="data">
-        <p v-if="data.isFallback" class="galleryStatus" role="status">
-          Каталог музея временно недоступен. Показана сохранённая подборка.
-        </p>
+        <UiCatalogSource
+          v-if="data.isFallback"
+          class="galleryStatus"
+          :snapshot-date="data.snapshotDate"
+        />
         <PaintingGallery :artworks="data.artworks" />
       </template>
     </section>

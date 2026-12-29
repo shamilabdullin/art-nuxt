@@ -14,3 +14,9 @@ export function getAicChallengeResponse(error: unknown) {
 
 /** API отдаёт не больше 1000 результатов: при page × limit > 1000 отвечает 403. */
 export const AIC_MAX_RESULTS = 1000
+
+// Список авторов и их галереи должны учитывать одни и те же работы.
+export const AIC_ARTWORK_FILTERS = [
+  { term: { is_public_domain: true } },
+  { exists: { field: 'image_id' } },
+]

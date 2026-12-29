@@ -9,9 +9,11 @@
     <h1 class="title">Авторы</h1>
 
     <p v-if="error" class="status" role="status">Не удалось загрузить список авторов.</p>
-    <p v-else-if="data?.isFallback" class="status" role="status">
-      Каталог музея временно недоступен. Показаны авторы из сохранённой подборки.
-    </p>
+    <UiCatalogSource
+      v-else-if="data?.isFallback"
+      class="status"
+      :snapshot-date="data.snapshotDate"
+    />
 
     <div v-if="data" class="grid">
       <ArtistListItem v-for="artist in data.artists" :key="artist.id" :artist="artist" />

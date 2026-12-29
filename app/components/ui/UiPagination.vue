@@ -23,9 +23,10 @@
       :aria-current="undefined"
       :to="pageLink(currentPage - 1)"
       class="navLink"
-      >Назад</NuxtLink
     >
-    <span v-else class="navLink navLinkDisabled">Назад</span>
+      <span class="direction">Назад</span>
+    </NuxtLink>
+    <span v-else class="navLink navLinkDisabled"><span class="direction">Назад</span></span>
 
     <template v-for="(item, index) in pages" :key="item === 'gap' ? `gap-${index}` : item">
       <span v-if="item === 'gap'" class="gap">…</span>
@@ -43,9 +44,10 @@
       :aria-current="undefined"
       :to="pageLink(currentPage + 1)"
       class="navLink"
-      >Вперёд</NuxtLink
     >
-    <span v-else class="navLink navLinkDisabled">Вперёд</span>
+      <span class="direction">Вперёд</span>
+    </NuxtLink>
+    <span v-else class="navLink navLinkDisabled"><span class="direction">Вперёд</span></span>
   </nav>
 </template>
 
@@ -105,6 +107,39 @@
 
     &:hover {
       background-color: var(--color-accent);
+    }
+  }
+
+  @media (max-width: 479px) {
+    .nav {
+      gap: 2px;
+    }
+
+    .gap {
+      padding-inline: 0;
+    }
+
+    .pageLink,
+    .navLink {
+      min-width: 32px;
+      padding-inline: 3px;
+    }
+
+    .direction {
+      @include visually-hidden;
+    }
+
+    .navLink::before {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-top: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    .navLink:first-child::before {
+      transform: rotate(-135deg);
     }
   }
 </style>
