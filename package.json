@@ -11,6 +11,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
+    "test": "vitest run",
+    "test:watch": "vitest --watch",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -22,10 +24,14 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/test-utils": "^2.6.0",
     "eslint": "^10.13.0",
     "eslint-config-prettier": "^10.1.8",
+    "happy-dom": "^21.0.4",
     "hyparquet": "^1.35.3",
     "prettier": "^3.9.10",
-    "sass": "^1.105.2"
+    "sass": "^1.105.2",
+    "vitest": "^5.1.2"
   }
 }

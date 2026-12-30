@@ -93,6 +93,17 @@ Git и включается только в серверную сборку. П�
 в `server/data/featured-collection.json`. Для изображений используется отдельный IIIF-прокси
 [art-v2.0](https://art-v20.vercel.app/), когда прямой запрос к музею тоже требует проверки.
 
+## Тесты
+
+Тесты компонентов лежат рядом с ними в файлах `*.test.ts`. Vitest запускает их в
+`happy-dom` без dev-сервера. Компоненты монтируем через `@vue/test-utils`.
+В этом окружении нет автоимпортов Nuxt.
+
+```bash
+npm test                                  # один запуск всех тестов
+npm run test:watch -- PaintingFilterInput  # повторять при изменениях
+```
+
 ## Production
 
 Build the application for production:
